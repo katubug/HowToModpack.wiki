@@ -1,0 +1,70 @@
+# Minecraft Modpack Making 105: Intermediate Configuration
+## How to ensure compatibility through the use of scripts and datapacks.
+
+# Note: This page is still being written.
+
+In the last chapter, we went through all our modded configuration files, as well as our options.txt, and discussed how to make sure all your changes ship out with your modpack. In this chapter we’ll be chatting about how to configure our mods **using datapacks and KubeJS scripts**.
+
+So what sorts of things can you do with these tools? Honestly, with few exceptions, your imagination is the limit, but here are a few examples we’ll cover:
+
+* add, remove, and edit recipes of basically all types
+* add and remove blocks and items
+* change the way things generate in the world
+* set certain effects to happen when a player triggers them (by right clicking, by hitting certain coordinates, or so on)
+* set certain effects to happen when the server triggers them (on world creation, on startup, on player login, etc)
+* and more!
+
+Before we get into _how_ we do this, let’s talk about _why_.
+
+## Preventing Overlap
+
+One of the most common compatibility issues is when two mods add the same type of items. As an example, let’s use tomatoes from the mod _Let’s Do Candlelight_, and _Farmer’s Delight_. Now, could we just ignore the duplicate items and let players figure it out? Sure. But you didn’t come here because you wanted to make a low-effort modpack. You want to make a polished one, and that means streamlining things.
+
+Firstly, **pick the item you want to keep**. In this case, I’ve chosen _Farmer’s Delight_ Tomatoes because they are used more often than _Candlelight's_. Also, I like the item sprite (image) better. So what we’ll need to do is make sure that anytime a player receives a tomato or tomato seeds, they’re for _Farmer’s Delight_. We also want to make sure that the FD tomato can be used in all of _Candlelight’s_ recipes. Then, we want to remove _Candlelight’s_ tomatoes from JEI and creative so players don’t try to get them. Finally, we want to add some failsafes just in case somehow a player gets their hands on a _Candlelight_ tomato.
+
+## Making sure players receive the right items
+
+So where do tomatoes/tomato seeds come from? Well, let’s find out. In-game, you can **select a tomato in JEI and press “r” to see what recipes there are**. If you’re using Just Enough Resources, it should also tell you what blocks and mobs the item drops from. The other way is to check inside the jar file, which we’ll discuss in detail later. For now, let’s just work on these:
+
+* Tomato seeds come from wild tomato plants, which spawn in the world.
+* Tomato seeds can sometimes be found in chests.
+
+Firstly, both mods add wild tomatoes which spawn in the world. We want to make sure that players only receive _Farmer’s Delight_ tomatoes - so we’ll need to either **a) prevent the Candlelight ones from spawning, or b) make it so that they drop FD tomatoes/seeds when broken**. Which of these you choose can depend on several factors: how difficult the worldgen is to disable, how many tomatoes you want players to have access to, and whether you like or dislike the look of the Candlelight tomato plant. Another example could be if your modpack has multiple types of deer and venison - perhaps you like both Deer entities but want only one type of venison. In this case, you’d edit their drops via their loot table.
+
+## Changing Loot Tables
+
+If you’re not worried about the rarity of an item becoming too common, and you like both  types of Deer/Tomato Plants, or if getting them not to spawn is a pain - then you’ll want to edit the drop table. You’ll look into the mod jar (explained in detail later in this chapter), find the data for their `“loot_tables`”, and then make a copy in your `/kubejs/data/` folder and edit the items which drop when you break the block/kill the entity.
+
+## Disabling World Gen/Spawning
+
+If you want the item to be more rare, then you’ll want to remove the overlapping items from spawning at all. For entities, you can use a mod like _Spawn Balance Utility_ or _Bad Mobs_ to prevent it from spawning. For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences.
+
+## Making recipes compatible
+
+## Hiding in JEI and removing recipes and/or tags
+
+## Failsafes
+
+Overlapping recipes: slab and small shelf for example
+
+Now what if there are two items which are added by different mods, but have the same purpose? You can try to make them cross-mod compatible. An example of this is Stoves, added by the Let’s Do series, and Stoves from Farmer’s Delight. In both cases, the Stove is meant to provide heat to cooking pots or other tools. Thankfully, this functionality is data-driven*! The mod defines a stove-like block via a block tag - “farmersdelight:heat_sources” and “candlelight:allows_cooking” in this case. You can use KubeJS to add the candlelight tag to the FD stoves, and vice versa! You can even extend this functionality to non-stove blocks, such as the Create Blaze Burner. So we don’t need to disable anything, we can simply ensure that each block a player might want to use as a Stove, can be used that way.
+
+_*If something is “data-driven,” it means that it isn’t hardcoded into the mod, and can be edited with a data pack or other means. To check whether something is data-driven, look into the mod’s jar file and see if the data is present. We’ll go over this in detail a little later._
+
+Another example could be Goblets, which are added by both Eidolon and Supplementaries. They both have very different purposes and completely different appearances, but are called the same thing. Since they’re used for progression in Eidolon, we want to ensure that the player doesn’t accidentally make the Supplementaries version and then get confused that they can’t progress. In this case, we want to keep both items enabled, so we need to find another way of making the difference between them clear. In this case, we check i
+
+## How to Look into Mod Jars, and What to Look For
+
+Checking into a mod’s .jar file is often the fastest and easiest way to get an answer to your questions. What biomes does this mob spawn in? What foods does it eat? How does a mod decide what a stove is?
+
+To open a .jar file, you may need 7zip, although some versions of windows allow you to navigate into jars and other zips through Explorer. For this tutorial, we’ll assume 7zip. Right click on the mod you want and choose “7zip > Open Archive.” Ta-da, it was that easy.
+
+Now, what are you looking for? There are 2 main places: `/assets/` and `/data/`. You want assets if you’re working on a resourcepack, changing a lang file, or something that is visual in nature. Almost everything else is in Data.
+
+Inside the `/data/` folder will be a number of other folders. Most commonly, it will include the mod’s namespace* (for example, `/farmersdelight/`), `/forge/`, and `/minecraft/`, and sometimes it will contain other mod namespaces, such as `/create/` or `/sereneseasons/` - in these cases, this is compatibility that the mod author has already crafted between the listed mods. Most of the time, you’ll ignore these modded compat folders, and focus on the main mod or its compatibility with forge or Minecraft.
+
+* `/namespace/` - This is where most of the mod’s data will be. It will contain custom recipes, tags, loot tables, and much more. You’ll usually check here first for information.
+* `/forge/` - This folder generally contains tags which the mod uses to ensure wider compatibility in recipes. It can also contain loot modifiers.
+* `/minecraft/` - This folder often contains tags, and information for world gen - such as what biomes X or Y can generate or spawn in. It also contains any changes the mod makes to vanilla behavior, such advancements, or such as custom drops from vanilla mobs, blocks, or other loot tables.
+
+_*A “namespace” is the ID of a mod, which the game uses to communicate with its data. It is all lowercase and only contains alphanumeric characters and underscores - so no spaces. An example of this would be `“fairylights”` or `“easy_mob_farm.”`_
