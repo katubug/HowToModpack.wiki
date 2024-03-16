@@ -89,6 +89,8 @@ However, this won't affect other recipes such as ones in the _Farmer's Delight_ 
 
 You might wish to remove access to a certain item entirely, or perhaps you just want to give it as a quest reward or a special drop instead of it being craftable. To remove a recipe to an item, you'll need KubeJS.
 
+Here's what it looks like:
+
 ```
 ServerEvents.recipes(event => {
         event.remove({output: 'aquaculture:neptunium_helmet'})
@@ -117,7 +119,12 @@ You'll also note that some of the items are preceded by "output," and some by "i
 
 * `output` is used to remove all recipes which produce this item, to make it uncraftable, unsmeltable, un-stonecutter-able, etc. This will override all datapacks, even ones you custom-made.
 * `mod` is used to remove all recipes for each item in a given mod. In my case, I want all plushies to be quest rewards, so I've made them uncraftable.
-* `id` is used to remove a single recipe for the given item. In this case, it removes the _Farmer's Delight_ Cooking Pot recipe for this tea, so I can make it craftable in _HerbalBrew's_ Tea Kettle instead. This is the option you **need to use if you add or change a recipe via datapack**.
+* `id` is used to remove a single recipe for the given item, using the recipe's ID. In this case, it removes the _Farmer's Delight_ Cooking Pot recipe for this tea, so I can make it craftable in _HerbalBrew's_ Tea Kettle instead. This is the option you **need to use if you add or change a recipe via datapack**.
+
+To find a recipe ID, you'll need to have **advanced tooltips enabled** (F3+H), and then hover over the _recipe output_ in JEI. Like this:
+![](https://i.imgur.com/NXYnE5W.png)
+
+You'll see at the bottom of the tooltip, it says `Recipe ID: dawnoftimebuilders:paper_wall_flowery`- entering this into the script will remove only the crafting bench recipe for this item.
 
 ## Hiding in JEI
 
