@@ -105,7 +105,7 @@ Here's my datapack to change what _Candlelight's_ Wild Tomatoes drop, it's locat
 ```
 All I did was copy and paste the existing file from the mod jar, and changed the lines which previously told the game to drop _Candlelight's_ Tomatoes and Tomato Seeds, instructing it to drop the ones from _Farmer's Delight_ instead.
 
-### Example: Adding New Entries to a Chest Loot Table
+### Example: Removing, or Adding New Entries to a Chest Loot Table
 Here's an example of how you can change entries in a chest loot table. The file is located in `/kubejs/data/aquamirae/loot_tables/chests/maze_common_chest.json`:
 
 ```
@@ -211,11 +211,15 @@ If the loot table you want doesn't exist, you can create a new one! More informa
 
 If you want the item to be more rare, then you’ll want to remove the overlapping items from spawning at all. For entities, you can use a mod like _Spawn Balance Utility_ or _Bad Mobs_ to prevent it from spawning. For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences.
 
+### Example: Editing a WorldGen Datapack to Remove Structures
+
 ## Making Recipes Compatible
 
 So let's say you have two types of venison from 2 different mods, and you want to ensure that all the foods you can cook from each mod will use the version of venison that you prefer.
 
 You can easily replace all ingredients in all vanilla crafting recipes using this kubejs code, which will go into your `/kubejs/server_scripts/` folder:
+
+### Example: Replacing Ingredients in KubeJS
 ```
 ServerEvents.recipes(event => {
 event.replaceInput({
@@ -228,6 +232,7 @@ event.replaceInput({
 
 However, this won't affect other recipes such as ones in the _Farmer's Delight_ Cooking Pot. For those, you'll need to use datapacks. We'll cover this in depth later, but here's an example of what a _Farmer's Delight_ Cooking Pot recipe datapack looks like. It would go in `/kubejs/data/farmersdelight/recipes/cooking/`:
 
+### Example: A Farmer's Delight Cooking Pot Recipe Datapack
 ```
 {
   "type": "farmersdelight:cooking",
@@ -263,6 +268,7 @@ You might wish to remove access to a certain item entirely, or perhaps you just 
 
 Here's what it looks like, and it would go in the `/kubejs/server_scripts/` folder:
 
+### Example: Removing Recipes in KubeJS
 ```
 ServerEvents.recipes(event => {
         event.remove({output: 'candlelight:tomato_seeds'})
@@ -305,6 +311,8 @@ To remove items from appearing in JEI, you'll use KubeJS. Why would you want to 
 - You want the item or its recipe to be a secret.
 
 The code for doing this is super easy:
+
+### Example: Hiding Items in JEI with KubeJS
 ```
 JEIEvents.hideItems(event => {
 event.hide('candlelight:tomato')
