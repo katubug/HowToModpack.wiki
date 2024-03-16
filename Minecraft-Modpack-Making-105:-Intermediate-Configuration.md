@@ -35,6 +35,75 @@ Firstly, both mods add wild tomatoes which spawn in the world. We want to make s
 
 If you’re not worried about the rarity of an item becoming too common, and you like both  types of Deer/Tomato Plants, or if getting them not to spawn is a pain - then you’ll want to edit the drop table. You’ll look into the mod jar (explained in detail later in this chapter), find the data for their `“loot_tables”`, and then make a copy in your `/kubejs/data/` folder and edit the items which drop when you break the block/kill the entity.
 
+Here's my datapack to change what _Candlelight's_ Wild Tomatoes drop, it's located in `/kubejs/data/candlelight/loot_tables/blocks/wild_tomatoes.json`:
+```
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "condition": "minecraft:match_tool",
+                  "predicate": {
+                    "items": [
+                      "minecraft:shears"
+                    ]
+                  }
+                }
+              ],
+              "name": "candlelight:wild_tomatoes"
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 0.125,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "functions": [
+                {
+                  "enchantment": "minecraft:fortune",
+                  "formula": "minecraft:uniform_bonus_count",
+                  "function": "minecraft:apply_bonus",
+                  "parameters": {
+                    "bonusMultiplier": 2
+                  }
+                },
+                {
+                  "function": "minecraft:explosion_decay"
+                }
+              ],
+              "name": "farmersdelight:tomato_seeds"       // This is one of 2 lines I changed.
+            },
+            {
+              "type": "minecraft:item",
+              "conditions": [
+                {
+                  "chance": 1.0,
+                  "condition": "minecraft:random_chance"
+                }
+              ],
+              "name": "farmersdelight:tomato"             // This is the other line I changed.
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "minecraft:blocks/grass"
+}
+```
+All I did was copy and paste the existing file from the mod jar, and changed the lines which previously told the game to drop _Candlelight's_ Tomatoes and Tomato Seeds, instructing it to drop the ones from _Farmer's Delight_ instead.
+
 ## Disabling World Gen/Spawning
 
 If you want the item to be more rare, then you’ll want to remove the overlapping items from spawning at all. For entities, you can use a mod like _Spawn Balance Utility_ or _Bad Mobs_ to prevent it from spawning. For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences.
@@ -43,7 +112,7 @@ If you want the item to be more rare, then you’ll want to remove the overlappi
 
 So let's say you have two types of venison from 2 different mods, and you want to ensure that all the foods you can cook from each mod will use the version of venison that you prefer.
 
-You can easily replace all ingredients in all vanilla crafting recipes using this kubejs code:
+You can easily replace all ingredients in all vanilla crafting recipes using this kubejs code, which will go into your `/kubejs/server_scripts/` folder:
 ```
 ServerEvents.recipes(event => {
 event.replaceInput({
@@ -89,11 +158,11 @@ However, this won't affect other recipes such as ones in the _Farmer's Delight_ 
 
 You might wish to remove access to a certain item entirely, or perhaps you just want to give it as a quest reward or a special drop instead of it being craftable. To remove a recipe to an item, you'll need KubeJS.
 
-Here's what it looks like:
+Here's what it looks like, and it would go in the `/kubejs/server_scripts/` folder:
 
 ```
 ServerEvents.recipes(event => {
-        event.remove({output: 'aquaculture:neptunium_helmet'})
+        event.remove({output: 'candlelight:tomato_seeds'})
 })
 ```
 
@@ -102,10 +171,9 @@ But chances are, you'll want to disable more than one thing, and it's not best p
 ```
 ServerEvents.recipes(event => {    // This is the framework of the KubeJS Script. It can contain multiple "events" of the same type "hideItems." We'll delve into KubeJS syntax later on.
     let toRemove = [
-        {output: 'aquaculture:neptunium_helmet'},       // On these lines, you can put each item to disable.
-        {output: 'aquaculture:neptunium_leggings'},     // Make sure each line except for the final one has a comma!
+        {output: 'candlelight:tomato_seeds'},       // On these lines, you can put each item to disable.
+        {mod: 'plushies'},                          // Make sure each line except for the final one has a comma!
         {id: 'fruitfulfun:farmersdelight/honey_pomelo_tea'},
-        {mod: 'plushies'},
     ];
     
     for (const remove of toRemove) {  // This code says, in English: "Let's call each item in the 'toRemove' array 'remove'. For each of those items, do this:
@@ -145,7 +213,7 @@ But again - chances are, you'll want to disable more than one thing. So we'll do
 JEIEvents.hideItems(event => {    
     let toHide = [
         'candlelight:tomato',
-        'othermod:otheritems'
+        'environmental:venison'
     ];
     
     for (const hide of toHide) {
@@ -157,6 +225,8 @@ JEIEvents.hideItems(event => {
 So! Make a .js file containing the above code (you should replace the example items with your own) and put it in your `/kubejs/client_scripts/` folder. To view these changes, you have to reload resources via `F3+T`. Another thing we'll talk about later is the differences between Client, Server, and Startup scripts. For now, let's move on.
 
 ## Failsafes
+
+
 
 Overlapping recipes: slab and small shelf for example
 
