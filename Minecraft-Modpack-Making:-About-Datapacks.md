@@ -8,7 +8,6 @@ A datapack is a piece of code, stored in a .json file, which changes or defines 
 
 Datapacks are read in a certain order when the game loads. First, the game reads all the basic vanilla datapacks and adds those to the game. Then, it reads all the modded datapacks and adds them - and if any of those change the vanilla ones, the modded ones will override them. Finally, it reads the datapacks added by the player or modpack maker and adds them. If those change vanilla or modded datapacks, the modpack-author-added ones will override them all. This means you have the final say in how something behaves.
 
-
 ## The Anatomy of a Datapack
 Let's take a look at an example datapack for a recipe. Note that I'm adding in comments preceded by `//` - this actually doesn't work in JSON, I am just doing it as an example. This file is located in `/kubejs/data/bakery/recipes/sandwich.json`:
 
@@ -55,9 +54,13 @@ The way datapacks function is that they are placed into each world file/save upo
 
 Most of your datapacks will likely be "loose" - which is to say, folders with files in them, instead of a zip with a `pack.mcmeta` file in it. However, perhaps you've downloaded some datapacks from other authors, and want to include those. You can place the zip directly into the `/kubejs/data/` folder without unzipping it.
 
-## Maintaining Folder Structure
+## How To Find Existing Datapacks
+Many, if not most, of the datapacks you'll want to use already exist within the .jar file of the mod you want to change. We cover this in the [Intermediate Configuration](https://github.com/katubug/HowToModpack/wiki/Minecraft-Modpack-Making-105:-Intermediate-Configuration#how-to-look-into-mod-jars-and-what-to-look-for) section of the guide, but we'll repeat some of that information here.
 
+## Maintaining Folder Structure
 A major component of making datapacks work correctly is that you need to **maintain the folder/file structure** to be identical to the version you're overriding. If you want to override a block's drop table, and you put it in `/galosphere/loot_tables/silver_ore.json`, but the file you want to override is in `/galosphere/loot_tables/blocks/silver_ore.json`, then your datapack will have no effect. They need to perfectly match in order to properly work.
 ![](https://github.com/katubug/HowToModpack/blob/main/images/folderstructure.jpg?raw=true)
 
 When digging through mod jars, you can easily see the correct folder structure for the files you want by looking at the URL bar in 7zip. Begin with the `/data/galosphere/` part and match it to your local `/kubejs/data/galosphere` folders.
+
+## How to Make Datapacks that Don't Exist
