@@ -3,7 +3,7 @@
 
 One of the most powerful ways to edit your modpack is through **datapacks**, which can be as powerful as mods in the right hands (disclaimer, those are not _my_ hands, I am a beginner at datapacks). At a basic level, they can change recipes, drops, tags, and other behaviors, which are the things we're going to cover in this guide.
 
-## What a datapack is
+## What a Datapack is
 A datapack is a piece of code, stored in a .json file, which changes or defines the behavior of the game. Mod makers use them inside their mods, and so does Minecraft itself. If something is contained or altered through a datapack, it is considered "data driven" - this is opposed to things being "hard coded" into the Java code itself. If it's hard-coded, only the mod author can change it. If it's data-driven, the power is in your hands! You can create your own datapack file to override a vanilla or modded one, or add to it.
 
 Datapacks are read in a certain order when the game loads. First, the game reads all the basic vanilla datapacks and adds those to the game. Then, it reads all the modded datapacks and adds them - and if any of those change the vanilla ones, the modded ones will override them. Finally, it reads the datapacks added by the player or modpack maker and adds them. If those change vanilla or modded datapacks, the modpack-author-added ones will override them all. This means you have the final say in how something behaves.
@@ -44,12 +44,12 @@ Let's talk about the moving parts.
 * Tags vs items. In most recipes, you will want to use tags, for the best compatibility. Things like `forge:wheat` and `minecraft:stone`. But sometimes you'll want to make sure the item is only made with one specific item. Make sure you specify which in the initial part of the entry, where it says `tag` or `item`. Then put the _tag or item id_ in the second part of the entry.
 * The output must always be a specific item. You can determine the count in this section as well.
 
-## To replace, or not to replace
+## To Replace, or not to Replace
 You'll notice at the top, there's a line that says `"replace": true`. I will be completely honest, I am not sure when it is or is not needed. I have had examples where it was required for the datapack to work (such as _Ars Nouveau's_ Drygmy Blacklist tag) and examples where using it prevented the datapack from working (_Woodwalkers'_ Transform Blacklist Tag).
 
 In general, if you are **adding onto a datapack such as a tag**, you'll either use `"replace": false` or omit the line entirely. If you are **replacing a datapack such as a recipe**, you'll use `"replace":true``. When in doubt, I usually include it, and remove it if the datapack isn't working for some reason.
 
-## How to load datapacks
+## How to Load Datapacks
 
 The way datapacks function is that they are placed into each world file/save upon creation of the world. However, it's not feasible to ship out saves with a modpack, so you'll need a mod to automatically load (and replace, when changes are made) the datapacks in your player's saves and on their servers. It so happens that _KubeJS_ does this natively, but you can also use mods like _OpenLoader_ or _Paxi_. This guide will assume you're using _KubeJS_, however.
 
