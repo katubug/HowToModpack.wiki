@@ -85,7 +85,41 @@ However, this won't affect other recipes such as ones in the _Farmer's Delight_ 
 }
 ```
 
-## Hiding in JEI and removing recipes and/or tags
+## Removing recipes and/or tags
+
+You might wish to remove access to a certain item entirely, or perhaps you just want to give it as a quest reward or a special drop instead of it being craftable. To remove a recipe to an item, you'll need KubeJS.
+
+```
+ServerEvents.recipes(event => {
+        event.remove({output: 'aquaculture:neptunium_helmet'})
+})
+```
+
+But chances are, you'll want to disable more than one thing, and it's not best practice to do `event.remove()` for each individual item. Instead, we'll use what's called an **array**. It will look like this:
+
+```
+ServerEvents.recipes(event => {    // This is the framework of the KubeJS Script. It can contain multiple "events" of the same type "hideItems." We'll delve into KubeJS syntax later on.
+    let toRemove = [
+        {output: 'aquaculture:neptunium_helmet'},       // On these lines, you can put each item to disable.
+        {output: 'aquaculture:neptunium_leggings'},     // Make sure each line except for the final one has a comma!
+        {id: 'fruitfulfun:farmersdelight/honey_pomelo_tea'},
+        {mod: 'plushies'},
+    ];
+    
+    for (const remove of toRemove) {  // This code says, in English: "Let's call each item in the 'toRemove' array 'remove'. For each of those items, do this:
+      event.remove(remove);           // Remove all of the recipes called 'remove'
+  }
+})
+```
+Look intimidating? It's not, especially not once you put it into VSCode where it will be helpfully highlighted and much easier to read. Also, see all the instructions preceded by `//`? That's called a "comment." Putting `//` before some text in the document will tell the code parser **not** to read whatever is behind those symbols. This is helpful for making notes to yourself.
+
+You'll also note that some of the items are preceded by "output," and some by "id" and by "mod." This is because there are different methods to removing recipes, and you may want to use some and not others. You can [view the official documentation](https://wiki.latvian.dev/books/kubejs/page/recipes#bkmrk-removing-recipes) for more info, but let's quickly go over why I chose each of the removal types I did:
+
+* `output` is used to remove all recipes which produce this item, to make it uncraftable, unsmeltable, un-stonecutter-able, etc. This will override all datapacks, even ones you custom-made.
+* `mod` is used to remove all recipes for each item in a given mod. In my case, I want all plushies to be quest rewards, so I've made them uncraftable.
+* `id` is used to remove a single recipe for the given item. In this case, it removes the _Farmer's Delight_ Cooking Pot recipe for this tea, so I can make it craftable in _HerbalBrew's_ Tea Kettle instead. This is the option you **need to use if you add or change a recipe via datapack**.
+
+## Hiding in JEI
 
 To remove items from appearing in JEI, you'll use KubeJS. Why would you want to do this? For a number of potential reasons:
 - You have disabled access to the item and don't want to confuse players.
@@ -99,23 +133,21 @@ event.hide('candlelight:tomato')
 })
 ```
 
-But chances are, you'll want to disable more than one thing, and it's not best practice to do `event.hide()` for each individual item. Instead, we'll use what's called an **array**. It will look like this:
+But again - chances are, you'll want to disable more than one thing. So we'll do another array:
 ```
-JEIEvents.hideItems(event => {    // This is the framework of the KubeJS Script. It can contain multiple "events" of the same type "hideItems." We'll delve into KubeJS syntax later on.
-    // Disabled Items Removal
+JEIEvents.hideItems(event => {    
     let toHide = [
-        'candlelight:tomato',     // On these lines, you can put each item to disable.
-        'othermod:otheritems'     // Make sure each line except for the final one has a comma!
+        'candlelight:tomato',
+        'othermod:otheritems'
     ];
     
-    for (const hide of toHide) {  // This code says, in English: "Let's call each item in the 'toHide' array 'hide'. For each of those items, do this:
-      event.hide(hide);           // Remove all of the items called 'hide' from JEI
+    for (const hide of toHide) {
+      event.hide(hide);
   }
 })
 ```
-Look intimidating? It's not, especially not once you put it into VSCode where it will be helpfully highlighted and much easier to read. Also, see all the instructions preceded by `//`? That's called a "comment." Putting `//` before some text in the document will tell the code parser **not** to read whatever is behind those symbols. This is helpful for making notes to yourself.
 
-So! Make a .js file containing the above code (you should replace the items with your own) and put it in your `/kubejs/client_scripts/` folder. To view these changes, you have to reload resources via `F3+T`. Another thing we'll talk about later is the differences between Client, Server, and Startup scripts. For now, let's move on.
+So! Make a .js file containing the above code (you should replace the example items with your own) and put it in your `/kubejs/client_scripts/` folder. To view these changes, you have to reload resources via `F3+T`. Another thing we'll talk about later is the differences between Client, Server, and Startup scripts. For now, let's move on.
 
 ## Failsafes
 
