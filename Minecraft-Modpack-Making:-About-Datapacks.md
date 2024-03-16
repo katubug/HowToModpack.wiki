@@ -59,18 +59,99 @@ Many, if not most, of the datapacks you'll want to use already exist within the 
 
 To open a .jar file, you may need 7zip, although some versions of windows allow you to navigate into jars and other zips through Explorer. For this tutorial, we’ll assume 7zip. Right click on the mod you want and choose “**7zip > Open Archive**.” Ta-da, it was that easy.
 
-Inside the `/data/` folder will be a number of other folders. Most commonly, it will include the mod’s **namespace*** (for example, `/farmersdelight/`), `/forge/`, and `/minecraft/`, and sometimes it will contain other mod namespaces, such as `/create/` or `/sereneseasons/` - in these cases, this is compatibility that the mod author has already crafted between the listed mods. Most of the time, you’ll ignore these modded compatibility folders, and focus on the main mod or its compatibility with forge or Minecraft.
+Inside the `/data/` folder will be a number of other folders. Most commonly, it will include the mod’s **namespace***, `/forge/`, and `/minecraft/` folders, and sometimes it will contain other mod namespaces, such as `/create/` or `/sereneseasons/` - in these cases, this is compatibility that the mod author has already crafted between the listed mods. Most of the time, you’ll ignore these modded compatibility folders, and focus on the main mod or its compatibility with Forge or Minecraft.
 
-* `/namespace/` - This is where most of the mod’s data will be. It will contain custom recipes, tags, loot tables, and much more. You’ll usually check here first for information.
+* `/namespace/` - This is where most of the mod’s data will be. It will contain custom recipes, tags, loot tables, advancements, and much more. You’ll usually check here first for information.
 * `/forge/` - This folder generally contains tags which the mod uses to ensure wider compatibility in recipes. It can also contain loot modifiers.
 * `/minecraft/` - This folder often contains tags, and information for world gen - such as what biomes X or Y can generate or spawn in. It also contains any changes the mod makes to vanilla behavior, such advancements, or such as custom drops from vanilla mobs, blocks, or other loot tables.
 
 _*A “namespace” is the ID of a mod, which the game uses to communicate with its data. It is all lowercase and only contains alphanumeric characters and underscores - so no spaces. An example of this would be `“fairylights”` or `“easy_mob_farm.”`_
 
+## How to Make Datapacks that Don't Exist
+Sometimes, something will be data-driven, but not have a datapack. Commonly this occurs when a block or entity doesn't have an included loot table. It could also be that you want to change something in base Minecraft, but of course it doesn't have a mod jar to dig around in. For these circumstances, I recommend using [Misode's Data Pack Generators](https://misode.github.io/). You can select the kind of datapack you want: ![](https://github.com/katubug/HowToModpack/blob/main/images/datapacktype.png?raw=true)
+Select the correct Minecraft version:
+![](https://github.com/katubug/HowToModpack/blob/main/images/versionselect.png?raw=true)
+And then choose a template to work from:
+![](https://github.com/katubug/HowToModpack/blob/main/images/template.png?raw=true)
+
+You can then edit the datapack using their helpful GUI, and copy the text from the bottom right to paste into your .json file.
+
 ## Maintaining Folder Structure
 A major component of making datapacks work correctly is that you need to **maintain the folder/file structure** to be identical to the version you're overriding. If you want to override a block's drop table, and you put it in `/galosphere/loot_tables/silver_ore.json`, but the file you want to override is in `/galosphere/loot_tables/blocks/silver_ore.json`, then your datapack will have no effect. They need to perfectly match in order to properly work.
 ![](https://github.com/katubug/HowToModpack/blob/main/images/folderstructure.jpg?raw=true)
 
-When digging through mod jars, you can easily see the correct folder structure for the files you want by looking at the URL bar in 7zip. Begin with the `/data/galosphere/` part and match it to your local `/kubejs/data/galosphere` folders.
+When digging through mod jars, you can easily see the correct folder structure for the files you want by looking at the URL bar in 7zip. Begin with the `/data/galosphere/` part and match it to your local `/kubejs/data/galosphere` folders. This also applies to datapacks you've made yourself - they need to be where the game will think to look for them. Let's look at an example:
 
-## How to Make Datapacks that Don't Exist
+### Example: Making Budding Amethyst mineable with Silk Touch
+Let's say you want Budding Amethyst to drop itself when you mine it. You can achieve this several ways - you can install a mod that adds this functionality, you can add it via KubeJS, or you can make a datapack. We're going to do the third option, because that's the section we're in.
+
+So let's start with the datapack generator we mentioned earlier. It so happens that we know of a block with the exact behavior we want - ice! So let's select `blocks/ice` from the template selector. It gives us the following code:
+```
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ice"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:match_tool",
+          "predicate": {
+            "enchantments": [
+              {
+                "enchantment": "minecraft:silk_touch",
+                "levels": {
+                  "min": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "random_sequence": "minecraft:blocks/ice"
+}
+```
+Now all we need to do is change it to our liking. Let's replace the references to `ice` with `budding_amethyst`. We end up with this:
+```
+{
+    "replace":true,
+    "type": "minecraft:block",
+    "pools": [
+      {
+        "rolls": 1,
+        "bonus_rolls": 0,
+        "entries": [
+          {
+            "type": "minecraft:item",
+            "name": "minecraft:budding_amethyst"
+          }
+        ],
+        "conditions": [
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "enchantments": [
+                {
+                  "enchantment": "minecraft:silk_touch",
+                  "levels": {
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "random_sequence": "minecraft:blocks/budding_amethyst"
+  }
+ ```
+We'll save this file in `/kubejs/data/minecraft/loot_tables/blocks/budding_amethyst.json`. Then, we reload our game with `/reload` and test mining Budding Amethyst with a Silk Touch pick! Hooray, you just saved yourself the trouble of adding a whole new mod for this function. Congrats!
