@@ -211,9 +211,11 @@ If the loot table you want doesn't exist, you can create a new one! More informa
 
 If you want the item to be more rare, then you’ll want to remove the overlapping items from spawning at all. For entities, you can use a mod like _Spawn Balance Utility_ or _Bad Mobs_ to prevent it from spawning. We will have a whole section on Spawn Balance Utility later on in the guide.
 
-For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences. For this example, we'll be disabling the `shed` from _Moog's Voyager Structures_. This file goes in `/kubejs/data/mvs/worldgen/structure_set/shed.json`
+For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences. 
 
 ### Example: Editing a WorldGen Datapack to Remove Structures
+For this example, we'll be disabling the `shed` from _Moog's Voyager Structures_. This file goes in `/kubejs/data/mvs/worldgen/structure_set/shed.json`
+
 ```
 {
   "replace":true,       // Don't forget to change "replace" to true when you're overridding default behavior!
@@ -237,9 +239,9 @@ For worldgen, you’ll need to look into the mod jar and find the files which de
 
 So let's say you have two types of venison from 2 different mods, and you want to ensure that all the foods you can cook from each mod will use the version of venison that you prefer.
 
+### Example: Replacing Ingredients in KubeJS
 You can easily replace all ingredients in all vanilla crafting recipes using this kubejs code, which will go into your `/kubejs/server_scripts/` folder:
 
-### Example: Replacing Ingredients in KubeJS
 ```
 ServerEvents.recipes(event => {
 event.replaceInput({
@@ -250,9 +252,11 @@ event.replaceInput({
 })
 ```
 
-However, this won't affect other recipes such as ones in the _Farmer's Delight_ Cooking Pot. For those, you'll need to use datapacks. We'll cover this in depth later, but here's an example of what a _Farmer's Delight_ Cooking Pot recipe datapack looks like. It would go in `/kubejs/data/farmersdelight/recipes/cooking/`:
+However, this won't affect other recipes such as ones in the _Farmer's Delight_ Cooking Pot. For those, you'll need to use datapacks. We'll cover this in depth later, but here's an example of what a _Farmer's Delight_ Cooking Pot recipe datapack looks like.
 
 ### Example: A Farmer's Delight Cooking Pot Recipe Datapack
+This goes in `/kubejs/data/farmersdelight/recipes/cooking/`:
+
 ```
 {
   "type": "farmersdelight:cooking",
@@ -286,9 +290,9 @@ However, this won't affect other recipes such as ones in the _Farmer's Delight_ 
 
 You might wish to remove access to a certain item entirely, or perhaps you just want to give it as a quest reward or a special drop instead of it being craftable. To remove a recipe to an item, you'll need KubeJS.
 
+### Example: Removing Recipes in KubeJS
 Here's what it looks like, and it would go in the `/kubejs/server_scripts/` folder:
 
-### Example: Removing Recipes in KubeJS
 ```
 ServerEvents.recipes(event => {
         event.remove({output: 'candlelight:tomato_seeds'})
@@ -323,6 +327,28 @@ To find a recipe ID, you'll need to have **advanced tooltips enabled** (F3+H), a
 
 You'll see at the bottom of the tooltip, it says `Recipe ID: dawnoftimebuilders:paper_wall_flowery`- entering this into the script will remove only the crafting bench recipe for this item.
 
+Sometimes items will still show up as a potential crafting ingredient (or quest completion task), even if you've done your best to remove them. This is usually because they are tagged, and the recipe or quest systems are allowing anything with that tag to be accepted - so they show it in the preview. Hardly gamebreaking, but it can be annoying. To fix this, you can remove the tags from these items quite easily.
+
+### Example: Removing Tags in KubeJS
+This file should be in `/kubejs/server_scripts/`:
+```
+//=== Tag Removal ===
+    //Dough
+    event.removeAllTagsFrom('bakery:dough',
+    'candlelight:dough',
+    'create:dough',
+    'vegandelight:salt')
+
+    //why are plushies wool??
+    event.remove('minecraft:wool', [
+        '#perfectplushies:village_plushies',
+        "#perfectplushies:treasure_plushies",
+        "#perfectplushies:rare_treasure_plushies"
+    ])
+```
+
+You can see in this example script that I am **removing all tags** from _Candlelight_ and _Create's_ Dough, and _Vegan Delight's_ Salt. In the second event, I am removing only one tag - `minecraft:wool` - from three entries (in this case, all three are tags [you can tell by the # in front of them], but it works the same for items as well). All other tags associated with those entries will stay in place.
+
 ## Hiding in JEI
 
 To remove items from appearing in JEI, you'll use KubeJS. Why would you want to do this? For a number of potential reasons:
@@ -330,9 +356,11 @@ To remove items from appearing in JEI, you'll use KubeJS. Why would you want to 
 - The item is naturally unobtainable and cluttering up JEI.
 - You want the item or its recipe to be a secret.
 
-The code for doing this is super easy:
+The code for doing this is super easy.
 
 ### Example: Hiding Items in JEI with KubeJS
+This code should go in a .js file in `/kubejs/client_scripts/`:
+
 ```
 JEIEvents.hideItems(event => {
 event.hide('candlelight:tomato')
@@ -340,6 +368,7 @@ event.hide('candlelight:tomato')
 ```
 
 But again - chances are, you'll want to disable more than one thing. So we'll do another array:
+
 ```
 JEIEvents.hideItems(event => {    
     let toHide = [
@@ -356,8 +385,25 @@ JEIEvents.hideItems(event => {
 So! Make a .js file containing the above code (you should replace the example items with your own) and put it in your `/kubejs/client_scripts/` folder. To view these changes, you have to reload resources via `F3+T`. Another thing we'll talk about later is the differences between Client, Server, and Startup scripts. For now, let's move on.
 
 ## Failsafes
+So, now you know how to hopefully prevent players from getting their hands on unwanted items - but never trust that you've blocked every avenue, because undoubtedly there will be something you miss, from time to time. And you don't want anyone to end up stuck with useless items! So it's best practice to add a failsafe. The easiest way of doing this is to make a recipe to convert the unwanted item into the wanted one.
+
+### Example: Adding a Conversion Recipe
+This would belong with your recipes .js file in `/kubejs/server_scripts/`:
+```
+ServerEvents.recipes(event => {
+event.shapeless(
+        Item.of('farmersdelight:tomato'),   // The recipe output, the tomato we like
+        [
+            'candlelight:tomato'            // The disabled item
+        ]
+    )
+})
+```
+
+In this code, you can see we have added a very simple conversion recipe which will allow anyone who somehow obtains _Candlelight_ Tomatoes to put them into their crafting grid, and get the desired _Farmer's Delight_ Tomatoes out. You can do the same with Tomato Seeds. 
 
 ## Overlapping recipes: slab and small shelf for example
+Sometimes you'll encounter two recipes which use the same ingredients but have different outputs.
 
 ## Overlapping Item Types
 Now what if there are two items which are added by different mods, but have the same purpose? You can try to make them cross-mod compatible. An example of this is Stoves, added by the _Let’s Do_ series, and Stoves from _Farmer’s Delight_. In both cases, the Stove is meant to provide heat to cooking pots or other tools. Thankfully, this functionality is data-driven*! The mod defines a stove-like block via a **block tag** - `“farmersdelight:heat_sources”` and `“candlelight:allows_cooking”` in this case. You can use KubeJS to add the _Candlelight_ tag to the _Farmer's Delight_ stoves, and vice versa! You can even extend this functionality to non-stove blocks, such as the Create Blaze Burner. So we don’t need to disable anything, we can simply ensure that each block a player might want to use as a Stove, can be used that way.
