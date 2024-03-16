@@ -68,10 +68,15 @@ Inside the `/data/` folder will be a number of other folders. Most commonly, it 
 _*A “namespace” is the ID of a mod, which the game uses to communicate with its data. It is all lowercase and only contains alphanumeric characters and underscores - so no spaces. An example of this would be `“fairylights”` or `“easy_mob_farm.”`_
 
 ## How to Make Datapacks that Don't Exist
-Sometimes, something will be data-driven, but not have a datapack. Commonly this occurs when a block or entity doesn't have an included loot table. It could also be that you want to change something in base Minecraft, but of course it doesn't have a mod jar to dig around in. For these circumstances, I recommend using [Misode's Data Pack Generators](https://misode.github.io/). You can select the kind of datapack you want: ![](https://github.com/katubug/HowToModpack/blob/main/images/datapacktype.png?raw=true)
+Sometimes, something will be data-driven, but not have a datapack. Commonly this occurs when a block or entity doesn't have an included loot table. It could also be that you want to change something in base Minecraft, but of course it doesn't have a mod jar to dig around in. For these circumstances, I recommend using [Misode's Data Pack Generators](https://misode.github.io/). You can select the kind of datapack you want: 
+![](https://github.com/katubug/HowToModpack/blob/main/images/datapacktype.png?raw=true)
+
 Select the correct Minecraft version:
+
 ![](https://github.com/katubug/HowToModpack/blob/main/images/versionselect.png?raw=true)
+
 And then choose a template to work from:
+
 ![](https://github.com/katubug/HowToModpack/blob/main/images/template.png?raw=true)
 
 You can then edit the datapack using their helpful GUI, and copy the text from the bottom right to paste into your .json file.
