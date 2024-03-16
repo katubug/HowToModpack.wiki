@@ -89,7 +89,7 @@ A major component of making datapacks work correctly is that you need to **maint
 When digging through mod jars, you can easily see the correct folder structure for the files you want by looking at the URL bar in 7zip. Begin with the `/data/galosphere/` part and match it to your local `/kubejs/data/galosphere` folders. This also applies to datapacks you've made yourself - they need to be where the game will think to look for them. Let's look at an example:
 
 ### Example: Making Budding Amethyst mineable with Silk Touch
-Let's say you want Budding Amethyst to drop itself when you mine it. You can achieve this several ways - you can install a mod that adds this functionality, you can add it via KubeJS, or you can make a datapack. We're going to do the third option, because that's the section we're in.
+Let's say you want Budding Amethyst to drop itself when you mine it, but only if you have Silk Touch on your tool. You can achieve this several ways - you can install a mod that adds this functionality, you can add it via KubeJS, or you can make a datapack. We're going to do the third option, because that's the section of the guide we're in.
 
 So let's start with the datapack generator we mentioned earlier. It so happens that we know of a block with the exact behavior we want - ice! So let's select `blocks/ice` from the template selector. It gives us the following code:
 ```
