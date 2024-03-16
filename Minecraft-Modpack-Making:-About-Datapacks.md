@@ -57,6 +57,16 @@ Most of your datapacks will likely be "loose" - which is to say, folders with fi
 ## How To Find Existing Datapacks
 Many, if not most, of the datapacks you'll want to use already exist within the .jar file of the mod you want to change. We cover this in the [Intermediate Configuration](https://github.com/katubug/HowToModpack/wiki/Minecraft-Modpack-Making-105:-Intermediate-Configuration#how-to-look-into-mod-jars-and-what-to-look-for) section of the guide, but we'll repeat some of that information here.
 
+To open a .jar file, you may need 7zip, although some versions of windows allow you to navigate into jars and other zips through Explorer. For this tutorial, we’ll assume 7zip. Right click on the mod you want and choose “**7zip > Open Archive**.” Ta-da, it was that easy.
+
+Inside the `/data/` folder will be a number of other folders. Most commonly, it will include the mod’s **namespace*** (for example, `/farmersdelight/`), `/forge/`, and `/minecraft/`, and sometimes it will contain other mod namespaces, such as `/create/` or `/sereneseasons/` - in these cases, this is compatibility that the mod author has already crafted between the listed mods. Most of the time, you’ll ignore these modded compatibility folders, and focus on the main mod or its compatibility with forge or Minecraft.
+
+* `/namespace/` - This is where most of the mod’s data will be. It will contain custom recipes, tags, loot tables, and much more. You’ll usually check here first for information.
+* `/forge/` - This folder generally contains tags which the mod uses to ensure wider compatibility in recipes. It can also contain loot modifiers.
+* `/minecraft/` - This folder often contains tags, and information for world gen - such as what biomes X or Y can generate or spawn in. It also contains any changes the mod makes to vanilla behavior, such advancements, or such as custom drops from vanilla mobs, blocks, or other loot tables.
+
+_*A “namespace” is the ID of a mod, which the game uses to communicate with its data. It is all lowercase and only contains alphanumeric characters and underscores - so no spaces. An example of this would be `“fairylights”` or `“easy_mob_farm.”`_
+
 ## Maintaining Folder Structure
 A major component of making datapacks work correctly is that you need to **maintain the folder/file structure** to be identical to the version you're overriding. If you want to override a block's drop table, and you put it in `/galosphere/loot_tables/silver_ore.json`, but the file you want to override is in `/galosphere/loot_tables/blocks/silver_ore.json`, then your datapack will have no effect. They need to perfectly match in order to properly work.
 ![](https://github.com/katubug/HowToModpack/blob/main/images/folderstructure.jpg?raw=true)
