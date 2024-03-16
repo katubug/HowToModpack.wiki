@@ -35,6 +35,7 @@ Firstly, both mods add wild tomatoes which spawn in the world. We want to make s
 
 If you’re not worried about the rarity of an item becoming too common, and you like both  types of Deer/Tomato Plants, or if getting them not to spawn is a pain - then you’ll want to edit the drop table. You’ll look into the mod jar (explained in detail later in this chapter), find the data for their `“loot_tables”`, and then make a copy in your `/kubejs/data/` folder and edit the items which drop when you break the block/kill the entity.
 
+### Example: Making Wild Tomato Plants drop different Tomatoes
 Here's my datapack to change what _Candlelight's_ Wild Tomatoes drop, it's located in `/kubejs/data/candlelight/loot_tables/blocks/wild_tomatoes.json`:
 ```
 {
@@ -103,6 +104,108 @@ Here's my datapack to change what _Candlelight's_ Wild Tomatoes drop, it's locat
 }
 ```
 All I did was copy and paste the existing file from the mod jar, and changed the lines which previously told the game to drop _Candlelight's_ Tomatoes and Tomato Seeds, instructing it to drop the ones from _Farmer's Delight_ instead.
+
+### Example: Adding New Entries to a Chest Loot Table
+Here's an example of how you can change entries in a chest loot table. The file is located in `/kubejs/data/aquamirae/loot_tables/chests/maze_common_chest.json`:
+
+```
+{
+  "type": "minecraft:chest",  // This tells you what kind of loot table it is
+  "pools": [                  // This defines the loot pools the table contains. One table can contain multiple loot pools, and one pool can contain multiple entries.
+    {
+      "rolls": {              // This is how many chances the entries in this pool get to generate.
+        "min": 2,
+        "max": 4
+      },
+      "entries": [      // Each loot entry begins and ends with {}, and because VSCode highlights these in different colors, it's
+        {               // easier to see what bits of data go with which entry. You can also click one bracket to highlight its mate.
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",  // This determines what item will generate
+          "weight": 6,                   // This determines how likely it is to appear in the chest. It's relative to the highest number in the pool.
+          "functions": [
+            {
+              "function": "set_count",  // This determines how many of an item will appear
+              "count": {
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ice",
+          "weight": 4,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "aquamirae:ship_graveyard_echo",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": {
+        "min": 0,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aquamirae:dead_sea_scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "set_count",
+              "count": {
+                "min": 1,
+                "max": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+* About **Tables, Pools, and Entries**: Think of these as like nesting dolls, or a gallon of milk. A Table is the gallon jug. It can contain multiple Quarts, and each Quart contains multiple Pints. The table is the totality of what can appear in a chest or drop from a monster. Loot pools exist so that you can get _drops from each_. A perfect example is Sheep, who have a loot pool for their wool, and another one for their meat. This means that if you kill a sheep, you can get both, instead of just one or the other.
+* About **loot weight**: Let's say you have 3 items. One has a weight of 10, one a weight of 3, and the last one is weight 1. This is identical to if they were weighted at 100, 30, and 10, because it's all relative to the highest number in the loot pool. So if you want something particularly rare in your loot pool, you can weight the common items at 100, and then weight the rare items at something very small, like 5.
+
+If the loot table you want doesn't exist, you can create a new one! More information on this [can be found here](https://github.com/katubug/HowToModpack/wiki/Minecraft-Modpack-Making:-About-Datapacks#example-making-budding-amethyst-mineable-with-silk-touch).
 
 ## Disabling World Gen/Spawning
 
