@@ -226,21 +226,22 @@ So! Make a .js file containing the above code (you should replace the example it
 
 ## Failsafes
 
+## Overlapping recipes: slab and small shelf for example
 
+## Overlapping Item Types
+Now what if there are two items which are added by different mods, but have the same purpose? You can try to make them cross-mod compatible. An example of this is Stoves, added by the _Let’s Do_ series, and Stoves from _Farmer’s Delight_. In both cases, the Stove is meant to provide heat to cooking pots or other tools. Thankfully, this functionality is data-driven*! The mod defines a stove-like block via a **block tag** - `“farmersdelight:heat_sources”` and `“candlelight:allows_cooking”` in this case. You can use KubeJS to add the _Candlelight_ tag to the _Farmer's Delight_ stoves, and vice versa! You can even extend this functionality to non-stove blocks, such as the Create Blaze Burner. So we don’t need to disable anything, we can simply ensure that each block a player might want to use as a Stove, can be used that way.
 
-Overlapping recipes: slab and small shelf for example
+_*For more information on what "data driven" means and how datapacks work, check out the [About Datapacks](https://github.com/katubug/HowToModpack/wiki/Minecraft-Modpack-Making:-About-Datapacks) section of this guide._
 
-Now what if there are two items which are added by different mods, but have the same purpose? You can try to make them cross-mod compatible. An example of this is Stoves, added by the Let’s Do series, and Stoves from Farmer’s Delight. In both cases, the Stove is meant to provide heat to cooking pots or other tools. Thankfully, this functionality is data-driven*! The mod defines a stove-like block via a block tag - “farmersdelight:heat_sources” and “candlelight:allows_cooking” in this case. You can use KubeJS to add the candlelight tag to the FD stoves, and vice versa! You can even extend this functionality to non-stove blocks, such as the Create Blaze Burner. So we don’t need to disable anything, we can simply ensure that each block a player might want to use as a Stove, can be used that way.
+Another example could be Goblets, which are added by both _Eidolon_ and _Supplementaries_. They both have very different purposes and completely different appearances, but are called the same thing. Since one of them is used for progression in _Eidolon_, we want to ensure that the player doesn’t accidentally make the _Supplementaries_ version and then get confused that they can’t progress in _Eidolon_. In this case, we want to keep both items enabled, so we need to find another way of making the difference between them clear. For a case like this, I recommend **renaming one of the items via the lang file**. This is located in the `/assets/lang/` folder, and you'll use the file `en_us.json`.
 
-_*If something is “data-driven,” it means that it isn’t hardcoded into the mod, and can be edited with a data pack or other means. To check whether something is data-driven, look into the mod’s jar file and see if the data is present. We’ll go over this in detail a little later._
-
-Another example could be Goblets, which are added by both Eidolon and Supplementaries. They both have very different purposes and completely different appearances, but are called the same thing. Since they’re used for progression in Eidolon, we want to ensure that the player doesn’t accidentally make the Supplementaries version and then get confused that they can’t progress. In this case, we want to keep both items enabled, so we need to find another way of making the difference between them clear. In this case, we check i
+In my case, I went into _Eidolon's_ lang file and changed all references to `"Goblet"` into `"Arcane Goblet"`. Make sure you CTRL+F to find every mention, as it will almost always be in multiple places! Then, the lang file goes in `/kubejs/assets/lang/en_us.json`.
 
 ## How to Look into Mod Jars, and What to Look For
 
-Checking into a mod’s .jar file is often the fastest and easiest way to get an answer to your questions. What biomes does this mob spawn in? What foods does it eat? How does a mod decide what a stove is?
+Checking into a mod’s .jar file is often the fastest and easiest way to get an answer to your questions. What biomes does this mob spawn in? What foods are tagged for entity tempting? How does a mod decide what a stove is?
 
-To open a .jar file, you may need 7zip, although some versions of windows allow you to navigate into jars and other zips through Explorer. For this tutorial, we’ll assume 7zip. Right click on the mod you want and choose “7zip > Open Archive.” Ta-da, it was that easy.
+To open a .jar file, you may need 7zip, although some versions of windows allow you to navigate into jars and other zips through Explorer. For this tutorial, we’ll assume 7zip. Right click on the mod you want and choose “**7zip > Open Archive**.” Ta-da, it was that easy.
 
 Now, what are you looking for? There are 2 main places: `/assets/` and `/data/`. You want assets if you’re working on a resourcepack, changing a lang file, or something that is visual in nature. Almost everything else is in Data.
 
