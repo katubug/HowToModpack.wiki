@@ -33,15 +33,89 @@ Firstly, both mods add wild tomatoes which spawn in the world. We want to make s
 
 ## Changing Loot Tables
 
-If you’re not worried about the rarity of an item becoming too common, and you like both  types of Deer/Tomato Plants, or if getting them not to spawn is a pain - then you’ll want to edit the drop table. You’ll look into the mod jar (explained in detail later in this chapter), find the data for their `“loot_tables`”, and then make a copy in your `/kubejs/data/` folder and edit the items which drop when you break the block/kill the entity.
+If you’re not worried about the rarity of an item becoming too common, and you like both  types of Deer/Tomato Plants, or if getting them not to spawn is a pain - then you’ll want to edit the drop table. You’ll look into the mod jar (explained in detail later in this chapter), find the data for their `“loot_tables”`, and then make a copy in your `/kubejs/data/` folder and edit the items which drop when you break the block/kill the entity.
 
 ## Disabling World Gen/Spawning
 
 If you want the item to be more rare, then you’ll want to remove the overlapping items from spawning at all. For entities, you can use a mod like _Spawn Balance Utility_ or _Bad Mobs_ to prevent it from spawning. For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences.
 
-## Making recipes compatible
+## Making Recipes Compatible
+
+So let's say you have two types of venison from 2 different mods, and you want to ensure that all the foods you can cook from each mod will use the version of venison that you prefer.
+
+You can easily replace all ingredients in all vanilla crafting recipes using this kubejs code:
+```
+ServerEvents.recipes(event => {
+event.replaceInput({
+        input: 'environmental:venison'},     // Arg 1: This tells the script what recipes to target
+        'environmental:venison',             // Arg 2: This tells the script what ingredient to replace (it should generally match Arg 1)
+        'twilightforest:venison'             // Arg 3: This tells the script what ingredient to use instead. You can do an item or a tag!
+    )
+})
+```
+
+However, this won't affect other recipes such as ones in the _Farmer's Delight_ Cooking Pot. For those, you'll need to use datapacks. We'll cover this in depth later, but here's an example of what a _Farmer's Delight_ Cooking Pot recipe datapack looks like. It would go in `/kubejs/data/farmersdelight/recipes/cooking/`:
+
+```
+{
+  "type": "farmersdelight:cooking",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredients": [
+    {
+      "tag": "forge:fruits/lemon"
+    },
+    {
+      "item": "farmersdelight:pie_crust"
+    },
+    {
+      "tag": "forge:eggs"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "tag": "forge:milk/milk_bottle"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "item": "fruitsdelight:lemon_tart"
+  }
+}
+```
 
 ## Hiding in JEI and removing recipes and/or tags
+
+To remove items from appearing in JEI, you'll use KubeJS. Why would you want to do this? For a number of potential reasons:
+- You have disabled access to the item and don't want to confuse players.
+- The item is naturally unobtainable and cluttering up JEI.
+- You want the item or its recipe to be a secret.
+
+The code for doing this is super easy:
+```
+JEIEvents.hideItems(event => {
+event.hide('candlelight:tomato')
+})
+```
+
+But chances are, you'll want to disable more than one thing, and it's not best practice to do `event.hide()` for each individual item. Instead, we'll use what's called an **array**. It will look like this:
+```
+JEIEvents.hideItems(event => {    // This is the framework of the KubeJS Script. It can contain multiple "events" of the same type "hideItems." We'll delve into KubeJS syntax later on.
+    // Disabled Items Removal
+    let toHide = [
+        'candlelight:tomato',     // On these lines, you can put each item to disable.
+        'othermod:otheritems'     // Make sure each line except for the final one has a comma!
+    ];
+    
+    for (const hide of toHide) {  // This code says, in English: "Let's call each item in the 'toHide' array 'hide'. For each of those items, do this:
+      event.hide(hide);           // Remove all of the items called 'hide' from JEI
+  }
+})
+```
+Look intimidating? It's not, especially not once you put it into VSCode where it will be helpfully highlighted and much easier to read. Also, see all the instructions preceded by `//`? That's called a "comment." Putting `//` before some text in the document will tell the code parser **not** to read whatever is behind those symbols. This is helpful for making notes to yourself.
+
+So! Make a .js file containing the above code (you should replace the items with your own) and put it in your `/kubejs/client_scripts/` folder. To view these changes, you have to reload resources via `F3+T`. Another thing we'll talk about later is the differences between Client, Server, and Startup scripts. For now, let's move on.
 
 ## Failsafes
 
