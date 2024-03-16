@@ -1,7 +1,7 @@
 # Minecraft Modpack Making: About Datapacks
 ## Finding out what's data-driven and how to change it
 
-One of the most powerful ways to edit your modpack is through **datapacks**, which can be as powerful as mods in the right hands (disclaimer, those are not _my_ hands, I am a beginner at datapacks). At a basic level, they can change recipes, drops, tags, and other behaviors, which are the things we're going to cover in this guide.
+One of the most powerful ways to edit your modpack is through **datapacks**, which can be as drastic a change as mods, in the right hands (disclaimer, those do not include _my_ hands, I am a beginner at datapacks). At a basic level, they can change recipes, drops, tags, and other behaviors, which are the things we're going to cover in this guide.
 
 ## What a Datapack is
 A datapack is a piece of code, stored in a .json file, which changes or defines the behavior of the game. Mod makers use them inside their mods, and so does Minecraft itself. If something is contained or altered through a datapack, it is considered "data driven" - this is opposed to things being "hard coded" into the Java code itself. If it's hard-coded, only the mod author can change it. If it's data-driven, the power is in your hands! You can create your own datapack file to override a vanilla or modded one, or add to it.
