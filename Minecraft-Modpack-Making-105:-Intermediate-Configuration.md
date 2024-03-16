@@ -59,11 +59,11 @@ Here's my datapack to change what _Candlelight's_ Wild Tomatoes drop, it's locat
                   }
                 }
               ],
-              "name": "candlelight:wild_tomatoes"
+              "name": "candlelight:wild_tomatoes"     // This is the block that the loot table applies to
             },
             {
-              "type": "minecraft:item",
-              "conditions": [
+              "type": "minecraft:item",               // A lot of this stuff won't make sense, but that's not a big deal if you only
+              "conditions": [                         // want to change simple things. For more complex issues, remember to ask for help!
                 {
                   "chance": 0.125,
                   "condition": "minecraft:random_chance"
