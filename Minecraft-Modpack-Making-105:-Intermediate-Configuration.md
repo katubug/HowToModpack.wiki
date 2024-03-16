@@ -209,9 +209,29 @@ If the loot table you want doesn't exist, you can create a new one! More informa
 
 ## Disabling World Gen/Spawning
 
-If you want the item to be more rare, then you’ll want to remove the overlapping items from spawning at all. For entities, you can use a mod like _Spawn Balance Utility_ or _Bad Mobs_ to prevent it from spawning. For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences.
+If you want the item to be more rare, then you’ll want to remove the overlapping items from spawning at all. For entities, you can use a mod like _Spawn Balance Utility_ or _Bad Mobs_ to prevent it from spawning. We will have a whole section on Spawn Balance Utility later on in the guide.
+
+For worldgen, you’ll need to look into the mod jar and find the files which determine whether/how often the block appears in generation, and make a copy in your `/kubejs/data/` folder to overwrite that information with your preferences. For this example, we'll be disabling the `shed` from _Moog's Voyager Structures_. This file goes in `/kubejs/data/mvs/worldgen/structure_set/shed.json`
 
 ### Example: Editing a WorldGen Datapack to Remove Structures
+```
+{
+  "replace":true,       // Don't forget to change "replace" to true when you're overridding default behavior!
+  "structures":[        // See the change we made? Of course you don't, because I deleted it. Inside this "structures" entry, there used 
+                        // to be a reference to the Shed structure, but we've removed it, leaving the entry empty. This will prevent the
+  ],                    // Shed structure from generating. You can ignore everything else
+  "placement": {
+
+    "type": "mvs:advanced_random_spread",
+
+    "salt": 532363685,
+
+    "spacing": 38,
+
+    "separation": 23
+  }
+}
+```
 
 ## Making Recipes Compatible
 
