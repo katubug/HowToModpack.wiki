@@ -46,6 +46,9 @@ Let's talk about the moving parts.
 ## To Replace, or not to Replace
 You'll notice at the top, there's a line that says `"replace": true`. I will be completely honest, I am not sure when it is or is not needed. I have had examples where it was required for the datapack to work (such as _Ars Nouveau's_ Drygmy Blacklist tag) and examples where using it prevented the datapack from working (_Woodwalkers'_ Transform Blacklist Tag).
 
+According to the [Minecraft Wiki](https://minecraft.wiki/w/Tag#JSON_format):
+```replace: Optional. Whether or not the contents of this tag should completely replace tag contents from different lower priority data packs with the same resource location. When false the tag's content is appended to the contents of the higher priority data packs, instead. Defaults to false.```
+
 In general, if you are **adding onto a datapack such as a tag**, you'll either use `"replace": false` or omit the line entirely. If you are **replacing a datapack such as a recipe**, you'll use `"replace":true``. When in doubt, I usually include it, and remove it if the datapack isn't working for some reason.
 
 ## How to Load Datapacks
