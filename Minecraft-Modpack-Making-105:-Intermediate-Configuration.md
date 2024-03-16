@@ -132,8 +132,8 @@ Here's an example of how you can change entries in a chest loot table. The file 
             }
           ]
         },
-        {
-          "type": "minecraft:item",
+        {                                   // To add a new entry, copy one of the existing entries and paste it back in, so there's two.
+          "type": "minecraft:item",         // Then, edit the new one to include the item you want, the weight you want it at, and the min and max counts
           "name": "minecraft:ice",
           "weight": 4,
           "functions": [
@@ -146,8 +146,8 @@ Here's an example of how you can change entries in a chest loot table. The file 
             }
           ]
         },
-        {
-          "type": "minecraft:item",
+        {                                      // To remove an entry, simply delete it from the file! When you do this, make sure you set "replace" to
+          "type": "minecraft:item",            // true at the beginning of the file. And be sure you have all your commas and brackets correct!
           "name": "minecraft:emerald",
           "weight": 2,
           "functions": [
