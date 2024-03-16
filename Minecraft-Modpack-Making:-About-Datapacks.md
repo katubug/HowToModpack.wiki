@@ -11,6 +11,7 @@ Datapacks are read in a certain order when the game loads. First, the game reads
 ## The Anatomy of a Datapack
 Let's take a look at an example datapack for a recipe. Note that I'm adding in comments preceded by `//` - this actually doesn't work in JSON, I am just doing it as an example. This file is located in `/kubejs/data/bakery/recipes/sandwich.json`:
 
+### Example: A Shapeless Crafting Bench Recipe
 ```
 {
   "replace": true,                          // This is a line I added. We'll talk about it in a moment.
